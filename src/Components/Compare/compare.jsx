@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { ArrowUpRight } from '../Logo/icons'
 import { MemojiCarril } from '../Memoji/memoji'
 import './compare.css'
 
@@ -83,10 +82,6 @@ function Compare() {
             </li>
           ))}
         </ul>
-
-        <a className="pb-btn pb-btn--red pb-reveal" href="#contacto">
-          Empecemos tu proyecto <ArrowUpRight />
-        </a>
       </div>
     </section>
   )

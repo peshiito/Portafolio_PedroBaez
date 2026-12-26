@@ -18,7 +18,7 @@ const COLUMNS = [
   {
     title: 'Contacto',
     links: [
-      { label: 'Escribime', id: 'contacto' },
+      { label: 'Formulario', id: 'contacto' },
       { label: 'WhatsApp', href: linkWhatsApp(), externo: true },
       { label: 'Instagram', href: '#' },
       { label: 'LinkedIn', href: '#' },

@@ -63,11 +63,11 @@ function Contact() {
         setErrors(cuerpo.errores)
         formRef.current?.querySelector(`[name="${Object.keys(cuerpo.errores)[0]}"]`)?.focus()
       } else {
-        setFallo(cuerpo.error || 'No pudimos enviar el mensaje. Probá por WhatsApp.')
+        setFallo(cuerpo.error || 'No pudimos enviar el mensaje.')
       }
       setStatus('idle')
     } catch {
-      setFallo('No pudimos enviar el mensaje. Revisá tu conexión o escribime por WhatsApp.')
+      setFallo('No pudimos enviar el mensaje. Revisá tu conexión.')
       setStatus('idle')
     }
   }
@@ -82,7 +82,7 @@ function Contact() {
       />
       <div className="container pb-contact__grid">
         <div className="pb-contact__aside pb-reveal">
-          <p className="pb-mono pb-head__label">(08) Hablemos</p>
+          <p className="pb-mono pb-head__label">(08) Contacto</p>
           <h2 className="pb-display pb-contact__title">
             Contame qué necesitás y vemos cómo resolverlo.{' '}
             <span className="pb-contact__title-red">Sin compromiso.</span>
@@ -131,8 +131,7 @@ function Contact() {
             <div className="pb-contact__done" role="status" aria-live="polite">
               <p className="pb-display pb-contact__done-title">Listo, me llegó.</p>
               <p className="pb-muted">
-                Te contesto hoy mismo al mail que dejaste. Si no querés esperar, escribime
-                por WhatsApp y lo hablamos ahora.
+                Te contesto hoy mismo al mail que dejaste.
               </p>
               <button
                 type="button"
@@ -244,7 +243,7 @@ function Contact() {
                     target="_blank"
                     rel="noreferrer noopener"
                   >
-                    Escribime por WhatsApp
+                    Mandámelo por WhatsApp
                   </a>
                 </p>
               )}
@@ -255,7 +254,7 @@ function Contact() {
               </button>
 
               <p className="pb-mono pb-muted pb-contact__promise">
-                Te contesto hoy mismo · Sin compromiso
+                Te contesto hoy mismo
               </p>
             </form>
           )}

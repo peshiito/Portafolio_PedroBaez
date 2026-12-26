@@ -117,4 +117,73 @@ export const PARA_QUE = {
   Docker: 'Funciona igual en todos lados',
   'Chart.js': 'Los gráficos del panel',
   Groq: 'Ejecuta la IA',
+  PostgreSQL: 'Guarda la información',
+  JWT: 'Sabe quién entró',
+  Zod: 'Revisa cada dato que llega',
+  Jest: 'Prueba el código solo',
+  'GitHub Actions': 'Publica cada cambio',
+  CodeQL: 'Busca fallas de seguridad',
+  'OWASP ZAP': 'Ataca el sitio para probarlo',
+  Terraform: 'Arma los servidores con código',
+  Kubernetes: 'Mantiene todo en pie',
+  Prometheus: 'Mide cómo anda',
+  Grafana: 'Muestra las mediciones',
 }
+
+const COMPLETOS = ['comanda', 'oficio-barberia', 'tienda-recargas', 'hardstore-asesor']
+const SITIOS = [...COMPLETOS, 'gimnasio', 'itech-solutions', 'vetclinic']
+
+/** El proyecto final de DevOps no tiene caso de estudio: enlaza al repositorio. */
+export const DEVOPS = 'kinesiogest'
+
+/** Mi stack y en qué proyectos está cada cosa. Sale de sus package.json y su infraestructura. */
+export const STACK = [
+  {
+    nombre: 'Frontend',
+    aclara: 'La pantalla',
+    tecs: {
+      React: SITIOS,
+      Vite: SITIOS,
+      'React Router': ['comanda', 'oficio-barberia', 'tienda-recargas', 'gimnasio', 'itech-solutions'],
+      'Framer Motion': ['oficio-barberia', 'tienda-recargas', 'vetclinic'],
+      'Chart.js': ['oficio-barberia'],
+    },
+  },
+  {
+    nombre: 'Backend',
+    aclara: 'El servidor',
+    tecs: {
+      Node: [...COMPLETOS, DEVOPS],
+      Express: [...COMPLETOS, DEVOPS],
+      TypeScript: COMPLETOS,
+      'Socket.IO': ['comanda'],
+      JWT: ['comanda', 'oficio-barberia', DEVOPS],
+      Zod: ['comanda', 'oficio-barberia', 'tienda-recargas'],
+      Jest: [DEVOPS],
+    },
+  },
+  {
+    nombre: 'Base de datos',
+    aclara: 'La información',
+    tecs: {
+      MySQL: ['comanda', 'oficio-barberia', 'hardstore-asesor'],
+      PostgreSQL: [DEVOPS],
+      MariaDB: ['tienda-recargas'],
+      Prisma: ['tienda-recargas'],
+    },
+  },
+  {
+    nombre: 'DevOps',
+    aclara: 'La publicación',
+    tecs: {
+      Docker: [...COMPLETOS, DEVOPS],
+      Kubernetes: [DEVOPS],
+      Terraform: [DEVOPS],
+      'GitHub Actions': [DEVOPS],
+      CodeQL: [DEVOPS],
+      'OWASP ZAP': [DEVOPS],
+      Prometheus: [DEVOPS],
+      Grafana: [DEVOPS],
+    },
+  },
+]

@@ -82,7 +82,7 @@ Dos rutas, con `react-router-dom`:
 | `/proyectos/:slug` | Caso de estudio por proyecto |
 
 La home va: hero con la presentación · cinta · servicios · plantilla vs. a
-medida · proceso · trabajos · tecnología · probalo · preguntas · contacto.
+medida · proceso · trabajos · tecnología · stack · preguntas · contacto.
 
 Lo técnico en la home **se muestra, no se explica**: dos escenas atadas al scroll
 (la maqueta que se desarma en capas y el cambio que viaja por el pipeline), con
@@ -101,7 +101,7 @@ Nada entra ahí si no está en el código de un proyecto.
 - La barra de scroll está oculta a propósito. El scroll sigue andando con
   rueda, teclado y touch, y el nav fijo da la referencia de dónde se está.
 - Sin barra de utilidad arriba del navbar: repetía el contacto, que ya está en
-  «Empecemos tu proyecto» y en el botón flotante de WhatsApp.
+  «Contacto» y en el botón flotante de WhatsApp.
 - Radios: `0` en bloques estructurales, `999px` sólo en píldoras y botones.
   El contraste entre ambos es intencional; el logo ya es geométrico y redondeado.
 - Ritmo vertical: secciones de `120px` a `160px` de padding.
@@ -140,9 +140,15 @@ busca —la pregunta «¿Cómo se define el alcance?» en las preguntas frecuent
 y no antes.
 
 La home **se mira más de lo que se lee**: cada servicio tiene su pantallita, la
-comparativa se tacha sola con marcador, el proceso se construye al scrollear y «Probalo» deja
-armar una idea de sitio. **No hay testimonios** hasta tener uno real: nunca
+comparativa se tacha sola con marcador, el proceso se construye al scrollear y el stack se
+prende según el proyecto que elijas. Las escenas
+van atadas al scroll: se probó que se reprodujeran solas, con pausa, y se
+descartó porque se sentían como un video. **No hay testimonios** hasta tener uno real: nunca
 publicar reseñas inventadas.
+
+**Cada llamado aparece una sola vez**: «Empecemos tu proyecto» en el hero,
+«Contacto» en el menú, el ícono flotante de WhatsApp y «Escribime por WhatsApp»
+en la sección de contacto. Las secciones del medio no cierran con botón.
 
 ## Piso de calidad
 

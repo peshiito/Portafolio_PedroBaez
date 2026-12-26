@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { Plus, Minus, ArrowUpRight } from '../Logo/icons'
+import { Plus, Minus } from '../Logo/icons'
 import { MemojiCarril } from '../Memoji/memoji'
 import Pantalla from './pantallas'
 import './services.css'
@@ -31,13 +31,13 @@ const SERVICES = [
     name: 'Rediseño y migración',
     pantalla: 'rediseno',
     blurb: 'Tu sitio de siempre, hecho de nuevo y sin perder lugar en Google.',
-    tags: ['Redirecciones 301', 'Sin perder posiciones', 'Contenido migrado', 'Mejora de velocidad'],
+    tags: ['Redirecciones 301', 'Contenido migrado', 'Mejora de velocidad'],
   },
   {
     code: 'SRV—05',
     name: 'Mantenimiento mensual',
     pantalla: 'mantenimiento',
-    blurb: 'Si algo se rompe, lo arreglo yo.',
+    blurb: 'Tu sitio siempre al día, sin que te ocupes.',
     tags: ['Cambios ilimitados', 'Respaldo semanal', 'Sin permanencia', 'Reporte mensual'],
   },
 ]
@@ -111,9 +111,6 @@ function Services() {
                             </li>
                           ))}
                         </ul>
-                        <a className="pb-link pb-svc__cta" href="#contacto">
-                          Hablemos de esto <ArrowUpRight width={14} height={14} />
-                        </a>
                       </div>
                       {/* Se monta al abrir, así la animación arranca de cero */}
                       <div className="pb-svc__pantalla">{isOpen && <Pantalla servicio={s.pantalla} />}</div>

@@ -75,7 +75,7 @@ function Navbar() {
             </button>
 
             <SectionLink className="pb-btn pb-btn--solid pb-nav__cta" id="contacto">
-              Empecemos tu proyecto
+              Contacto
             </SectionLink>
 
             <button
@@ -119,7 +119,7 @@ function Navbar() {
           id="contacto"
           onClick={() => setOpen(false)}
         >
-          Empecemos tu proyecto <ArrowUpRight />
+          Contacto <ArrowUpRight />
         </SectionLink>
       </div>
     </>

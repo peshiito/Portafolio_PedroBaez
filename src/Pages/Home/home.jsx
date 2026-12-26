@@ -16,7 +16,7 @@ const Compare = lazy(() => import('../../Components/Compare/compare'))
 const Process = lazy(() => import('../../Components/Process/process'))
 const Work = lazy(() => import('../../Components/Work/work'))
 const Tecnologia = lazy(() => import('../../Components/Tecnologia/tecnologia'))
-const Probalo = lazy(() => import('../../Components/Probalo/probalo'))
+const Stack = lazy(() => import('../../Components/Stack/stack'))
 const Faq = lazy(() => import('../../Components/Faq/faq'))
 const Contact = lazy(() => import('../../Components/Contact/contact'))
 
@@ -58,7 +58,7 @@ function Home() {
       <Diferido alto={1540} altoMovil={1600}>
         <Services />
       </Diferido>
-      <Diferido alto={1290} altoMovil={1150}>
+      <Diferido alto={1175} altoMovil={1040}>
         <Compare />
       </Diferido>
       <Diferido alto={2810} altoMovil={2520}>
@@ -70,10 +70,10 @@ function Home() {
       <Diferido alto={6100} altoMovil={5650}>
         <Tecnologia />
       </Diferido>
-      <Diferido alto={990} altoMovil={1165}>
-        <Probalo />
+      <Diferido alto={1290} altoMovil={1860}>
+        <Stack />
       </Diferido>
-      <Diferido alto={920} altoMovil={910}>
+      <Diferido alto={905} altoMovil={865}>
         <Faq />
       </Diferido>
       <Diferido alto={1140} altoMovil={1440}>

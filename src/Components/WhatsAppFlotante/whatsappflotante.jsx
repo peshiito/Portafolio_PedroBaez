@@ -8,7 +8,8 @@ import './whatsappflotante.css'
  * Atajo a WhatsApp que acompaña el scroll.
  *
  * Aparece recién después del hero: arriba de todo competiría con el llamado
- * principal, y en el hero el botón ya está a la vista.
+ * principal, y en el hero el botón ya está a la vista. Va solo el ícono: el
+ * texto se repetía en cada pantalla.
  */
 function WhatsAppFlotante() {
   const [pasoElHero, setPasoElHero] = useState(false)
@@ -43,12 +44,11 @@ function WhatsAppFlotante() {
       href={linkWhatsApp('Hola Pedro, vi tu portafolio y quiero hacerte una consulta.')}
       target="_blank"
       rel="noreferrer noopener"
-      aria-label="Escribime por WhatsApp"
+      aria-label="WhatsApp"
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
     >
-      <WhatsAppIcon width={22} height={22} />
-      <span className="pb-wa__texto">Escribime</span>
+      <WhatsAppIcon width={26} height={26} />
     </a>
   )
 }

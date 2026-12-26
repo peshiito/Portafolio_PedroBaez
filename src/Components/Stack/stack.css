@@ -1,0 +1,181 @@
+.pb-stack__head {
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.pb-stack__general {
+  margin: 1.5rem 0 0;
+  max-width: 44ch;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.pb-stack button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+/* ---------- Los proyectos ---------- */
+
+.pb-stack__obras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.pb-stack__obras button {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid var(--pb-rule-strong);
+  border-radius: 999px;
+  transition: background-color 180ms ease, color 180ms ease, transform 160ms var(--pb-ease-out);
+}
+
+.pb-stack__obras button[data-on] {
+  background: var(--pb-fg);
+  border-color: var(--pb-fg);
+  color: var(--pb-bg);
+}
+
+.pb-stack button:active {
+  transform: scale(0.97);
+}
+
+/* ---------- El tablero ---------- */
+
+.pb-stack__fila {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--pb-rule);
+}
+
+.pb-stack__fila h3 {
+  margin: 0;
+}
+
+.pb-stack__aclara {
+  margin: 0.45rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  color: var(--pb-fg-muted);
+}
+
+.pb-stack__fila ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.pb-stack__fila li button {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.9rem 0.15rem 0.6rem;
+  border: 0;
+  isolation: isolate;
+  transition: color 220ms ease, transform 160ms var(--pb-ease-out);
+}
+
+/* El fondo sube desde abajo, de a una ficha por vez */
+.pb-stack__fila li button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--pb-fg);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 200ms var(--pb-ease-out);
+}
+
+.pb-stack__fila li button[data-on]::before {
+  clip-path: inset(0);
+  transition: clip-path 420ms var(--pb-ease-out) calc(var(--i) * 16ms);
+}
+
+.pb-stack__fila li button[data-on] {
+  color: var(--pb-bg);
+  transition: color 200ms ease calc(var(--i) * 16ms + 60ms), transform 160ms var(--pb-ease-out);
+}
+
+[data-elegido] li button:not([data-on]) {
+  color: var(--pb-fg-muted);
+}
+
+.pb-stack__fila svg {
+  flex: none;
+}
+
+.pb-stack__fila li span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pb-stack__fila li button svg {
+    transition: transform 200ms var(--pb-ease-out);
+  }
+  .pb-stack__fila li button:hover svg {
+    transform: translateY(-3px);
+  }
+}
+
+/* ---------- Lo que dice ---------- */
+
+/* Queda a la vista mientras se recorre el tablero */
+.pb-stack__dato {
+  position: sticky;
+  top: 67px;
+  z-index: 2;
+  background: var(--pb-bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  min-height: 6.5rem;
+  padding-block: 0.9rem;
+  align-content: center;
+}
+
+.pb-stack__dato p {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  line-height: 1.35;
+}
+
+@media (min-width: 768px) {
+  .pb-stack__fila {
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    align-items: center;
+  }
+  .pb-stack__fila ul {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .pb-stack__dato {
+    min-height: 4.5rem;
+    top: 79px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .pb-stack__fila li span {
+    font-size: 0.875rem;
+  }
+}

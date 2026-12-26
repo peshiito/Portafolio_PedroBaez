@@ -251,7 +251,7 @@ function Project() {
             ¿Tenés algo parecido en mente?
           </h2>
           <a className="pb-btn pb-btn--red" href="/#contacto">
-            Empecemos tu proyecto <ArrowUpRight />
+            Contame tu idea <ArrowUpRight />
           </a>
         </section>
       </div>
