@@ -1,0 +1,550 @@
+/* Por defecto todo está quieto y completo. Las escenas fijas se activan en el
+   @media del final, que tiene que ser igual a FIJA en hooks/useEscena.js. */
+
+/* ---------- Logos con su nombre ---------- */
+
+.pb-usa {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.pb-usa li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ---------- La maqueta que se desarma ---------- */
+
+.pb-capas__grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.pb-capas__textos {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.pb-capas__nombre {
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  margin: 0;
+}
+
+.pb-capas__frase {
+  margin: 1.1rem 0 1.6rem;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  line-height: 1.35;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.pb-capas__fin {
+  max-width: 12ch;
+}
+
+.pb-capas__escena {
+  --pb-torre: clamp(170px, min(56vw, 32vh), 240px);
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--pb-torre) * 1.45);
+  perspective: 1600px;
+}
+
+.pb-torre {
+  position: relative;
+  width: var(--pb-torre);
+  aspect-ratio: 3 / 2;
+  transform-style: preserve-3d;
+}
+
+.pb-torre__piso {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.pb-torre__capa {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7%;
+  background: var(--pb-surface);
+  color: var(--pb-fg);
+  border: 2px solid var(--pb-rule-strong);
+  box-shadow: 0 0 0 1px var(--pb-bg);
+  transition: transform 520ms var(--pb-ease-out), border-color 240ms ease,
+    background-color 240ms ease, color 240ms ease;
+}
+
+.pb-torre__capa--servidor,
+.pb-torre__capa--seguridad {
+  background: var(--pb-fg);
+  color: var(--pb-bg);
+}
+
+/* La capa de la que se habla sale de la pila */
+.pb-torre__capa[data-estado='on'] {
+  border-color: var(--pb-red);
+  transform: translate(-16%, 24%);
+}
+
+/* Y las que tiene encima se corren para dejarla ver */
+.pb-torre__capa[data-estado='antes'] {
+  transform: translate(20%, -30%);
+}
+
+.pb-torre__logos {
+  display: flex;
+  gap: 6%;
+}
+
+.pb-torre__logos svg {
+  width: 11%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* Los dibujos: formas simples, como la maqueta de la portada */
+.pb-dib--pantalla {
+  height: 100%;
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+}
+
+.pb-dib--pantalla > i {
+  width: 12%;
+  height: 8px;
+  background: var(--pb-red);
+}
+
+.pb-dib--pantalla > b {
+  width: 78%;
+  height: 11%;
+  min-height: 14px;
+  background: var(--pb-fg);
+}
+
+.pb-dib--pantalla > b + b {
+  width: 52%;
+}
+
+.pb-dib--pantalla > em {
+  width: 30%;
+  height: 16px;
+  background: var(--pb-red);
+}
+
+.pb-dib--pantalla > span {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+}
+
+.pb-dib--pantalla span i {
+  height: clamp(28px, 4vw, 52px);
+  background: var(--pb-rule-strong);
+}
+
+.pb-dib--servidor {
+  display: grid;
+  gap: 0.5em;
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(0.6875rem, 1.15vw, 1rem);
+  line-height: 1.3;
+}
+
+.pb-dib--servidor p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.pb-dib--servidor i {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--pb-red);
+}
+
+.pb-dib--servidor b {
+  margin-left: auto;
+  font-weight: 500;
+}
+
+.pb-dib--datos {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 0.8fr;
+  gap: 5px;
+  height: 62%;
+}
+
+.pb-dib--datos i {
+  background: var(--pb-rule);
+}
+
+.pb-dib--datos i:nth-child(-n + 4) {
+  background: var(--pb-fg);
+}
+
+.pb-dib--datos i:nth-child(11) {
+  background: var(--pb-red);
+}
+
+.pb-dib--seguridad {
+  height: 62%;
+  align-self: center;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pb-dib--seguridad path + path {
+  stroke: var(--pb-red);
+  stroke-width: 4;
+}
+
+/* ---------- El viaje de un cambio ---------- */
+
+.pb-viaje {
+  --pb-esc: clamp(120px, 24vh, 230px);
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.pb-viaje__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.pb-viaje__via,
+.pb-viaje__capsula,
+.pb-paso__nodo {
+  display: none;
+}
+
+.pb-viaje ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 3rem 2rem;
+}
+
+.pb-paso {
+  --e: 1;
+  --s: 0;
+}
+
+.pb-paso__escena {
+  height: var(--pb-esc);
+  display: flex;
+  align-items: end;
+  margin-bottom: 1.5rem;
+}
+
+.pb-paso__frase {
+  margin: 0.8rem 0 1.25rem;
+  font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+  line-height: 1.4;
+  max-width: 25ch;
+  text-wrap: balance;
+}
+
+.pb-esc {
+  height: 100%;
+  aspect-ratio: 1.35;
+  max-width: 92%;
+  position: relative;
+}
+
+/* 56 pruebas, una por punto: se encienden de a una */
+.pb-esc--prueba {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5%;
+  aspect-ratio: 8 / 7;
+}
+
+.pb-esc--prueba i {
+  border-radius: 50%;
+  background: var(--pb-red);
+  opacity: clamp(0.16, calc(var(--e) * 56 - var(--i)), 1);
+}
+
+/* Un barrido que baja por el código */
+.pb-esc--revisa {
+  display: grid;
+  gap: 7%;
+  padding: 7%;
+  background: var(--pb-surface);
+  border: 2px solid var(--pb-rule-strong);
+  overflow: hidden;
+}
+
+.pb-esc--revisa i {
+  background: var(--pb-fg);
+  opacity: clamp(0.18, calc(var(--e) * 8 - var(--i)), 1);
+  width: 88%;
+}
+
+.pb-esc--revisa i:nth-child(3n + 2) {
+  width: 58%;
+  margin-left: 10%;
+}
+
+.pb-esc--revisa i:nth-child(3n) {
+  width: 70%;
+  margin-left: 10%;
+}
+
+.pb-esc--revisa b {
+  position: absolute;
+  inset: 0;
+  border-top: 4px solid var(--pb-red);
+  transform: translateY(calc(var(--e) * 100%));
+}
+
+/* Una copia que se arma dentro de su contorno, y al irse se borra */
+.pb-esc--ensaya {
+  border: 2px dashed var(--pb-rule-strong);
+  padding: 6%;
+  display: grid;
+  grid-template: 1fr 1.4fr / 1fr 1fr;
+  gap: 6%;
+}
+
+.pb-esc--ensaya i {
+  --v: calc(clamp(0, calc(var(--e) * 3 - var(--i)), 1) * (1 - var(--s)));
+  background: var(--pb-fg);
+  opacity: var(--v);
+  transform: translateY(calc((1 - var(--v)) * -40%));
+}
+
+.pb-esc--ensaya i:first-child {
+  grid-column: 1 / -1;
+  background: var(--pb-red);
+}
+
+/* La carga baja, entra en el contenedor y se cierra la tapa */
+.pb-esc--empaqueta {
+  display: flex;
+  align-items: end;
+}
+
+.pb-esc--empaqueta > div {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 56%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  background: var(--pb-fg);
+}
+
+.pb-esc--empaqueta > div::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 100%;
+  height: 10px;
+  background: var(--pb-fg);
+  transform-origin: 0 100%;
+  transform: rotate(calc((1 - clamp(0, calc(var(--e) * 2 - 1), 1)) * -75deg));
+}
+
+.pb-esc--empaqueta > div i {
+  width: 3px;
+  height: 72%;
+  background: var(--pb-bg);
+}
+
+.pb-esc--empaqueta > b {
+  position: absolute;
+  left: 34%;
+  bottom: 8%;
+  width: 32%;
+  height: 38%;
+  background: var(--pb-red);
+  transform: translateY(calc((1 - clamp(0, calc(var(--e) * 1.8), 1)) * -145%));
+}
+
+/* De 2 copias a 10 */
+.pb-esc--vigila {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5%;
+  aspect-ratio: 1.9;
+}
+
+.pb-esc--vigila i {
+  --v: clamp(0, calc(var(--e) * 10 - var(--i)), 1);
+  background: var(--pb-fg);
+  opacity: var(--v);
+  transform: scale(calc(0.4 + var(--v) * 0.6));
+}
+
+.pb-esc--vigila i:nth-child(-n + 2) {
+  --v: 1;
+  background: var(--pb-red);
+}
+
+@media (min-width: 992px) {
+  .pb-capas__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+  .pb-capas__escena {
+    --pb-torre: min(27vw, 380px, 46vh);
+    /* Sin escena fija, la lámina acompaña a los textos */
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+}
+
+/* ---------- Con la pantalla fija ---------- */
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+  .pb-capas,
+  .pb-viaje {
+    --pb-nav: 67px;
+  }
+
+  .pb-capas {
+    height: 400vh;
+  }
+
+  .pb-viaje {
+    height: 360vh;
+    margin-top: 0;
+  }
+
+  .pb-capas__cuadro,
+  .pb-viaje__cuadro {
+    position: sticky;
+    top: var(--pb-nav);
+    height: calc(100vh - var(--pb-nav));
+    height: calc(100svh - var(--pb-nav));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    overflow: hidden;
+  }
+
+  .pb-capas__grid,
+  .pb-viaje__cuadro .container {
+    width: 100%;
+  }
+
+  /* Los textos comparten el lugar: se ve el de la capa que salió */
+  .pb-capas__textos {
+    gap: 0;
+  }
+
+  .pb-capas__txt {
+    grid-area: 1 / 1;
+    align-self: center;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+
+  .pb-capas__txt[data-estado='on'] {
+    opacity: 1;
+    transform: none;
+    transition: opacity 320ms ease 120ms, transform 480ms var(--pb-ease-out) 120ms;
+  }
+
+  .pb-capas__escena {
+    position: static;
+    align-self: center;
+  }
+
+  .pb-viaje__ventana {
+    overflow: hidden;
+  }
+
+  .pb-viaje__cinta {
+    position: relative;
+    /* En el celular, una etapa por pantalla */
+    width: 500%;
+    will-change: transform;
+  }
+
+  .pb-viaje ol {
+    display: flex;
+    gap: 0;
+  }
+
+  .pb-paso {
+    --e: 0;
+    flex: 0 0 20%;
+    padding-right: 2.5rem;
+  }
+
+  .pb-paso__escena {
+    margin-bottom: 5.25rem;
+  }
+
+  /* La vía pasa entre el dibujo y el nombre */
+  .pb-viaje__via {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: calc(var(--pb-esc) + 2.6rem);
+    width: 100%;
+    height: 3px;
+    background: var(--pb-rule-strong);
+  }
+
+  .pb-viaje__via--hecho {
+    background: var(--pb-red);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  .pb-viaje__capsula {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    top: calc(var(--pb-esc) + 2.6rem - 22px);
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--pb-surface);
+    border: 3px solid var(--pb-red);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 992px) {
+  .pb-capas,
+  .pb-viaje {
+    --pb-nav: 79px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 700px) {
+  .pb-viaje__cinta {
+    width: calc(clamp(270px, 34vw, 400px) * 5);
+  }
+}

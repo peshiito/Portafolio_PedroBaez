@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom'
 import Logo from '../Logo/logo'
 import SectionLink from '../SectionLink'
+import InicioLink from '../InicioLink'
 import { linkWhatsApp } from '../../data/contacto'
 import './footer.css'
 
@@ -10,6 +10,7 @@ const COLUMNS = [
     links: [
       { label: 'Servicios', id: 'servicios' },
       { label: 'Trabajos', id: 'trabajos' },
+      { label: 'Tecnología', id: 'tecnologia' },
       { label: 'Proceso', id: 'proceso' },
       { label: 'Preguntas', id: 'preguntas' },
     ],
@@ -37,9 +38,9 @@ function Footer() {
     <footer className="pb-footer pb-inverse">
       <div className="container">
         <div className="pb-footer__top">
-          <Link className="pb-footer__brand" to="/" aria-label="Pedro Baez, inicio">
+          <InicioLink className="pb-footer__brand">
             <Logo height={40} />
-          </Link>
+          </InicioLink>
 
           <nav className="pb-footer__cols" aria-label="Pie de página">
             {COLUMNS.map((col) => (

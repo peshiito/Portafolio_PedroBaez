@@ -15,6 +15,9 @@
  * - `bloques` es opcional: cada uno abre una sección propia con su título, su
  *   texto y su galería. Sirve para contar por separado partes de un proyecto
  *   que no se explican con las mismas capturas (por ejemplo, un panel interno).
+ * - `tecnico` es opcional: decisiones de arquitectura, para quien programa.
+ *   Cada una tiene que poder señalarse en el código del proyecto.
+ * - Lo que se sume a `stack` necesita su explicación en `data/tecnologia.js`.
  */
 
 export const PROJECTS = [
@@ -50,6 +53,28 @@ export const PROJECTS = [
       { n: '4', label: 'Puestos: mozo, cocina, caja y encargado' },
       { n: '24', label: 'Tablas en la base' },
       { n: '63/63', label: 'Pruebas de seguridad superadas' },
+    ],
+    tecnico: [
+      {
+        k: 'Cobros idempotentes',
+        v: 'Cada pago lleva una clave única en la base. Si el pedido llega dos veces, por un doble toque o por un reintento de la red, el segundo no genera otro cobro.',
+      },
+      {
+        k: 'Bloqueo de filas',
+        v: 'Las operaciones sobre una cuenta la leen con SELECT … FOR UPDATE dentro de una transacción: dos cajas no pueden modificarla al mismo tiempo.',
+      },
+      {
+        k: 'Plata sin decimales perdidos',
+        v: 'Los importes son DECIMAL y viajan como texto desde MySQL, para no perder centavos en el punto flotante de JavaScript.',
+      },
+      {
+        k: 'WebSockets con permisos vivos',
+        v: 'Socket.IO separa cocina, caja y salón en salas por rol. Los permisos se revisan también después de conectar: si a alguien le sacan el acceso, deja de recibir datos sin esperar a que cierre la pestaña.',
+      },
+      {
+        k: 'Validación en el servidor',
+        v: 'Zod revisa cada entrada, Helmet agrega las cabeceras y hay límites de intentos separados para el login y para el PIN.',
+      },
     ],
     testimonio: null,
     portada: '/proyectos/comanda-portada.webp',
@@ -180,6 +205,24 @@ export const PROJECTS = [
       { n: '12', label: 'Tablas en la base' },
       { n: '720 ms', label: 'Carga de la web pública' },
     ],
+    tecnico: [
+      {
+        k: 'Turnos sin superposición',
+        v: 'La regla vive en la base: una columna generada con barbero, fecha y hora más un índice único. Si dos personas reservan el mismo hueco a la vez, solo entra una.',
+      },
+      {
+        k: 'Caja y stock en transacciones',
+        v: 'Vender un producto descuenta stock y registra el movimiento en la misma transacción, con la fila bloqueada. O pasan las dos cosas o no pasa ninguna.',
+      },
+      {
+        k: 'Roles en el servidor',
+        v: 'El token JWT identifica a la persona y un middleware comprueba su rol en cada ruta. Ocultar un botón en la pantalla no alcanza.',
+      },
+      {
+        k: 'Fotos verificadas por contenido',
+        v: 'Al subir una imagen se revisa la firma del archivo, no la extensión: un script renombrado a .jpg se rechaza.',
+      },
+    ],
     testimonio: null,
     portada: '/proyectos/barberia-portada.webp',
     tarjeta: '/proyectos/barberia-tarjeta.webp',
@@ -281,6 +324,24 @@ export const PROJECTS = [
       { n: '2', label: 'Proveedores, con respaldo automático' },
       { n: '2', label: 'Medios de cobro a elegir' },
     ],
+    tecnico: [
+      {
+        k: 'Avisos de pago repetidos',
+        v: 'Los avisos de pago pueden llegar más de una vez. El pedido solo avanza si estaba esperando el pago, así un aviso repetido no genera otra recarga.',
+      },
+      {
+        k: 'Monto exacto',
+        v: 'El sistema compara lo que entró con el precio del pedido. Si no coincide, no lo aprueba solo: queda para que lo revise una persona.',
+      },
+      {
+        k: 'Contraseñas y registros',
+        v: 'Las contraseñas se guardan con Argon2id y los registros del servidor ocultan claves y credenciales.',
+      },
+      {
+        k: 'Pruebas automáticas',
+        v: 'Vitest y Supertest cubren la API, y la base se maneja con Prisma y migraciones versionadas.',
+      },
+    ],
     testimonio: null,
     portada: '/proyectos/tienda-portada.webp',
     tarjeta: '/proyectos/tienda-tarjeta.webp',
@@ -320,6 +381,28 @@ export const PROJECTS = [
       { n: '41', label: 'Productos en el catálogo' },
       { n: '6', label: 'Categorías' },
       { n: '296 ms', label: 'Carga inicial' },
+    ],
+    tecnico: [
+      {
+        k: 'Tool use',
+        v: 'El modelo no contesta de memoria: pide búsquedas con criterios estructurados, el backend las ejecuta en MySQL y redacta con lo que volvió.',
+      },
+      {
+        k: 'Modelo de respaldo',
+        v: 'Si el modelo principal llega a su límite de uso, el pedido pasa al siguiente sin que el visitante lo note.',
+      },
+      {
+        k: 'Costos bajo control',
+        v: 'Hay límites por visitante, para todo el sitio y un cupo diario de tokens.',
+      },
+      {
+        k: 'Contenedor mínimo',
+        v: 'La imagen de Docker se construye en dos etapas y corre sin usuario root, sin el compilador ni las dependencias de desarrollo.',
+      },
+      {
+        k: 'Pruebas de punta a punta',
+        v: 'Playwright recorre el catálogo y el chat en escritorio y celular, y hay pruebas propias de inyección SQL y de instrucciones.',
+      },
     ],
     testimonio: null,
     portada: '/proyectos/chatbot-portada.webp',

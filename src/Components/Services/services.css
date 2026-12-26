@@ -117,7 +117,8 @@
 
 .pb-svc__panel-inner {
   padding: 0 clamp(1rem, 2.5vw, 2rem) clamp(1.75rem, 3.5vw, 2.5rem);
-  max-width: 68ch;
+  display: grid;
+  gap: 1.75rem;
   opacity: 0;
   transform: translateY(6px);
   transition: opacity 300ms var(--pb-ease-out), transform 300ms var(--pb-ease-out);
@@ -131,9 +132,23 @@
 
 .pb-svc__blurb {
   margin: 0 0 1.5rem;
-  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
-  line-height: 1.6;
-  text-wrap: pretty;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  line-height: 1.35;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+/* Reserva el lugar: al cerrarse, la fila no pega un salto */
+.pb-svc__pantalla {
+  aspect-ratio: 16 / 11;
+}
+
+@media (min-width: 768px) {
+  .pb-svc__panel-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
 }
 
 .pb-svc__tags {

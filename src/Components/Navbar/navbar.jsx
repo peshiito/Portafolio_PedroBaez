@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import Logo from '../Logo/logo'
 import SectionLink from '../SectionLink'
-import { linkWhatsApp } from '../../data/contacto'
+import InicioLink from '../InicioLink'
 import { Sun, Moon, ArrowUpRight } from '../Logo/icons'
 import { useTheme } from '../../hooks/useTheme'
 import './navbar.css'
@@ -35,23 +34,6 @@ function Navbar() {
 
   return (
     <>
-      <div className="pb-utility">
-        <div className="container pb-utility__inner">
-          <p className="pb-mono pb-utility__status">
-            <span className="pb-utility__dot" aria-hidden="true" />
-            Disponible para proyectos — marzo 2026
-          </p>
-          <a
-            className="pb-mono pb-utility__mail"
-            href={linkWhatsApp('Hola Pedro, vi tu portafolio y quiero hacerte una consulta.')}
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            Escribime por WhatsApp
-          </a>
-        </div>
-      </div>
-
       <header className="pb-nav">
         <nav className="container pb-nav__inner" aria-label="Principal">
           {/* Los enlaces se agrupan alrededor del logo en vez de irse a los
@@ -67,9 +49,9 @@ function Navbar() {
               ))}
             </ul>
 
-            <Link className="pb-nav__brand" to="/" aria-label="Pedro Baez, inicio">
+            <InicioLink className="pb-nav__brand" onClick={() => setOpen(false)}>
               <Logo height={32} />
-            </Link>
+            </InicioLink>
 
             <ul className="pb-nav__list">
               {RIGHT.map((l) => (

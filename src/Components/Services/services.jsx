@@ -1,42 +1,43 @@
 import { useId, useState } from 'react'
 import { Plus, Minus, ArrowUpRight } from '../Logo/icons'
 import { MemojiCarril } from '../Memoji/memoji'
+import Pantalla from './pantallas'
 import './services.css'
 
 const SERVICES = [
   {
     code: 'SRV—01',
     name: 'Sitio institucional',
-    blurb:
-      'Quién sos, qué hacés y cómo te encuentran, para que te entiendan sin tener que llamarte.',
+    pantalla: 'institucional',
+    blurb: 'Quién sos, qué hacés y dónde encontrarte.',
     tags: ['Hasta 6 secciones', 'Textos incluidos', 'Google Maps y horarios', 'Entrega en 3 semanas'],
   },
   {
     code: 'SRV—02',
     name: 'Landing de campaña',
-    blurb:
-      'Una sola página con un solo objetivo: que la plata que ponés en publicidad termine en consultas.',
+    pantalla: 'landing',
+    blurb: 'Una sola página para que tu publicidad termine en consultas.',
     tags: ['Copy persuasivo', 'Formulario a tu mail', 'Listo en 2 semanas', 'Métricas configuradas'],
   },
   {
     code: 'SRV—03',
     name: 'Tienda online',
-    blurb:
-      'Catálogo, carrito y cobro con tarjeta o transferencia. Cargás los productos desde el celular, sin pagarle comisión a una plataforma.',
+    pantalla: 'tienda',
+    blurb: 'Vendés y cobrás a cualquier hora, sin comisión de una plataforma.',
     tags: ['Mercado Pago', 'Panel de carga', 'Cálculo de envíos', 'Stock y variantes'],
   },
   {
     code: 'SRV—04',
     name: 'Rediseño y migración',
-    blurb:
-      'Rehago tu sitio conservando lo que Google ya sabe de vos, para que no pierdas posiciones.',
+    pantalla: 'rediseno',
+    blurb: 'Tu sitio de siempre, hecho de nuevo y sin perder lugar en Google.',
     tags: ['Redirecciones 301', 'Sin perder posiciones', 'Contenido migrado', 'Mejora de velocidad'],
   },
   {
     code: 'SRV—05',
     name: 'Mantenimiento mensual',
-    blurb:
-      'Cambios, respaldos y alguien que atiende cuando algo se rompe. Sin permanencia: si no lo necesitás, lo cortás.',
+    pantalla: 'mantenimiento',
+    blurb: 'Si algo se rompe, lo arreglo yo.',
     tags: ['Cambios ilimitados', 'Respaldo semanal', 'Sin permanencia', 'Reporte mensual'],
   },
 ]
@@ -101,17 +102,21 @@ function Services() {
                 >
                   <div className="pb-svc__clip">
                     <div className="pb-svc__panel-inner">
-                      <p className="pb-svc__blurb">{s.blurb}</p>
-                      <ul className="pb-svc__tags">
-                        {s.tags.map((t) => (
-                          <li className="pb-tag" key={t}>
-                            {t}
-                          </li>
-                        ))}
-                      </ul>
-                      <a className="pb-link pb-svc__cta" href="#contacto">
-                        Hablemos de esto <ArrowUpRight width={14} height={14} />
-                      </a>
+                      <div className="pb-svc__info">
+                        <p className="pb-svc__blurb">{s.blurb}</p>
+                        <ul className="pb-svc__tags">
+                          {s.tags.map((t) => (
+                            <li className="pb-tag" key={t}>
+                              {t}
+                            </li>
+                          ))}
+                        </ul>
+                        <a className="pb-link pb-svc__cta" href="#contacto">
+                          Hablemos de esto <ArrowUpRight width={14} height={14} />
+                        </a>
+                      </div>
+                      {/* Se monta al abrir, así la animación arranca de cero */}
+                      <div className="pb-svc__pantalla">{isOpen && <Pantalla servicio={s.pantalla} />}</div>
                     </div>
                   </div>
                 </div>

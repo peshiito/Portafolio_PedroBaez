@@ -18,7 +18,7 @@ function ScrollToTop() {
       // En la home la sección puede no haber cargado todavía: la busca la propia home
       if (pathname === '/') return
     }
-    window.scrollTo(0, 0)
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname, hash])
 
   return null

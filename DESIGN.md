@@ -82,7 +82,14 @@ Dos rutas, con `react-router-dom`:
 | `/proyectos/:slug` | Caso de estudio por proyecto |
 
 La home va: hero con la presentación · cinta · servicios · plantilla vs. a
-medida · proceso · trabajos · testimonios · preguntas · contacto.
+medida · proceso · trabajos · tecnología · probalo · preguntas · contacto.
+
+Lo técnico en la home **se muestra, no se explica**: dos escenas atadas al scroll
+(la maqueta que se desarma en capas y el cambio que viaja por el pipeline), con
+una frase corta y logos. Una versión anterior lo contaba con once filas de
+párrafos y cansaba. El detalle para quien programa vive en cada proyecto. Con
+movimiento reducido o pantallas bajas las escenas quedan quietas y completas.
+Nada entra ahí si no está en el código de un proyecto.
 
 ## Layout
 
@@ -93,8 +100,8 @@ medida · proceso · trabajos · testimonios · preguntas · contacto.
   corran.
 - La barra de scroll está oculta a propósito. El scroll sigue andando con
   rueda, teclado y touch, y el nav fijo da la referencia de dónde se está.
-- Navbar del ejemplo 2: barra fina de utilidad arriba, debajo el navbar con la
-  **B centrada**, links a la izquierda, acciones a la derecha.
+- Sin barra de utilidad arriba del navbar: repetía el contacto, que ya está en
+  «Empecemos tu proyecto» y en el botón flotante de WhatsApp.
 - Radios: `0` en bloques estructurales, `999px` sólo en píldoras y botones.
   El contraste entre ambos es intencional; el logo ya es geométrico y redondeado.
 - Ritmo vertical: secciones de `120px` a `160px` de padding.
@@ -131,6 +138,11 @@ El sitio **no habla de plata en los llamados a la acción**. El botón dice
 que sentir que lo están por cotizar. El precio se trata donde el visitante lo
 busca —la pregunta «¿Cómo se define el alcance?» en las preguntas frecuentes—
 y no antes.
+
+La home **se mira más de lo que se lee**: cada servicio tiene su pantallita, la
+comparativa se tacha sola con marcador, el proceso se construye al scrollear y «Probalo» deja
+armar una idea de sitio. **No hay testimonios** hasta tener uno real: nunca
+publicar reseñas inventadas.
 
 ## Piso de calidad
 

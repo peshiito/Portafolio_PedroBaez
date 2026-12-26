@@ -43,7 +43,7 @@ function Faq() {
       />
       <div className="container pb-faq__grid">
         <div className="pb-faq__aside pb-reveal">
-          <p className="pb-mono pb-head__label">(06) Preguntas</p>
+          <p className="pb-mono pb-head__label">(07) Preguntas</p>
           <h2 className="pb-display pb-faq__title">Antes de que me escribas</h2>
           <p className="pb-muted pb-faq__note">
             ¿No está tu pregunta acá? Escribime igual, contesto todo.

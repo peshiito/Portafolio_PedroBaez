@@ -1,40 +1,60 @@
+import { useEffect, useRef } from 'react'
 import { ArrowUpRight } from '../Logo/icons'
 import { MemojiCarril } from '../Memoji/memoji'
 import './compare.css'
 
-/* Cada fila nombra su tema en los dos lados: así se entiende sin depender
-   de que el visitante lea las dos columnas en paralelo. */
-const ROWS = [
-  {
-    tema: 'Cómo se ve',
-    plantilla: 'Igual que las otras mil que usan el mismo diseño.',
-    medida: 'Como tu negocio y como el de nadie más.',
-  },
-  {
-    tema: 'Qué pagás',
-    plantilla: 'Una cuota todos los meses, para siempre.',
-    medida: 'Una sola vez. Después es tuyo.',
-  },
-  {
-    tema: 'En el celular',
-    plantilla: 'Pesada, con efectos que nadie pidió.',
-    medida: 'Abre en menos de dos segundos.',
-  },
-  {
-    tema: 'En Google',
-    plantilla: 'Te encuentran de casualidad.',
-    medida: 'Configurado desde el día uno.',
-  },
-  {
-    tema: 'Si algo se rompe',
-    plantilla: 'Un chat automático que contesta en inglés.',
-    medida: 'Mi teléfono.',
-  },
+/* La pregunta va completa: cada renglón se tiene que entender solo */
+const TEMAS = [
+  { pregunta: '¿Cómo se ve?', plantilla: 'Igual a otros mil', medida: 'Solo tuyo' },
+  { pregunta: '¿Cómo se paga?', plantilla: 'Una cuota por mes', medida: 'Una sola vez' },
+  { pregunta: '¿Cómo funciona?', plantilla: 'Lento y pesado', medida: 'Optimizado y seguro' },
+  { pregunta: '¿Está listo para Google?', plantilla: 'Arreglate solo', medida: 'Lo preparo yo' },
+  { pregunta: 'Si algo falla, ¿quién te ayuda?', plantilla: 'Un robot', medida: 'Yo, por WhatsApp' },
 ]
 
-function Compare() {
+/* Trazos de marcador: rellenos y desparejos, para que ninguno salga igual */
+const TRAZOS = [
+  'M2 24C70 13 150 19 230 14S350 8 398 11L396 19C330 17 270 24 190 24S60 27 4 33Z',
+  'M3 13C90 20 170 12 250 18S360 22 397 17L399 25C320 31 250 25 170 26S50 24 2 22Z',
+  'M2 28C100 21 200 23 290 14S370 9 398 6L397 15C340 20 280 26 200 29S70 32 5 36Z',
+]
+
+function Tachado({ trazo = 0, children }) {
   return (
-    <section className="pb-section pb-inverse pb-cmp" id="comparativa">
+    <s className="pb-tacha">
+      {children}
+      <svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d={TRAZOS[trazo % TRAZOS.length]} />
+      </svg>
+    </s>
+  )
+}
+
+/**
+ * Una lista corregida a mano: cada renglón llega con la versión de plantilla,
+ * el marcador la tacha y al lado aparece la versión a medida.
+ */
+function Compare() {
+  const seccion = useRef(null)
+
+  useEffect(() => {
+    // Espera a que el renglón suba un poco: primero se lee, después se tacha
+    // El margen de arriba cuenta también los que se pasaron de largo scrolleando rápido
+    const io = new IntersectionObserver(
+      (entradas) =>
+        entradas.forEach((e) => {
+          if (!e.isIntersecting) return
+          e.target.setAttribute('data-tachado', '')
+          io.unobserve(e.target)
+        }),
+      { rootMargin: '99999px 0px -26% 0px', threshold: 0.6 },
+    )
+    seccion.current.querySelectorAll('[data-renglon]').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <section className="pb-section pb-inverse pb-cmp" id="comparativa" ref={seccion}>
       <MemojiCarril
         tipo="inicio"
         haciaDerecha={false}
@@ -43,50 +63,30 @@ function Compare() {
         alt="Memoji de Pedro mostrando un celular"
       />
       <div className="container">
-        <header className="pb-head pb-reveal">
-          <div>
-            <p className="pb-mono pb-head__label">(02) Antes de decidir</p>
-            <h2 className="pb-display pb-d2">Hacerlo solo o hacerlo bien</h2>
-          </div>
-          <p className="pb-lead pb-muted">
-            Esto es lo que cambia cuando el sitio se hace para tu negocio y no para cualquiera.
-          </p>
+        <header className="pb-cmp__head">
+          <p className="pb-mono pb-head__label">(02) Antes de decidir</p>
+          <h2 className="pb-display pb-d2" data-renglon="">
+            <Tachado trazo={2}>Hacerlo solo</Tachado> <br />o hacerlo bien
+          </h2>
         </header>
 
-        <div className="pb-cmp__grid pb-reveal">
-          <div className="pb-cmp__col pb-cmp__col--tpl">
-            <h3 className="pb-mono pb-cmp__col-title">Una plantilla</h3>
-            <ul>
-              {ROWS.map((r) => (
-                <li key={r.tema}>
-                  <span className="pb-mono pb-cmp__tema">{r.tema}</span>
-                  <span className="pb-cmp__txt">{r.plantilla}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <ul className="pb-cmp__lista">
+          {TEMAS.map((t, i) => (
+            <li key={t.pregunta} data-renglon="">
+              <h3 className="pb-cmp__pregunta">{t.pregunta}</h3>
+              <p className="pb-display pb-cmp__frase">
+                <span className="visually-hidden">Con una plantilla: </span>
+                <Tachado trazo={i}>{t.plantilla}</Tachado>{' '}
+                <span className="visually-hidden">A medida: </span>
+                <strong>{t.medida}</strong>
+              </p>
+            </li>
+          ))}
+        </ul>
 
-          <div className="pb-cmp__col pb-cmp__col--mine">
-            <h3 className="pb-mono pb-cmp__col-title">Hecho a medida</h3>
-            <ul>
-              {ROWS.map((r) => (
-                <li key={r.tema}>
-                  <span className="pb-mono pb-cmp__tema">{r.tema}</span>
-                  <span className="pb-cmp__txt">{r.medida}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="pb-cmp__foot pb-reveal">
-          <p className="pb-cmp__cierre">
-            Si tu negocio ya funciona, la web no debería ser el eslabón flojo.
-          </p>
-          <a className="pb-btn pb-btn--red" href="#contacto">
-            Empecemos tu proyecto <ArrowUpRight />
-          </a>
-        </div>
+        <a className="pb-btn pb-btn--red pb-reveal" href="#contacto">
+          Empecemos tu proyecto <ArrowUpRight />
+        </a>
       </div>
     </section>
   )

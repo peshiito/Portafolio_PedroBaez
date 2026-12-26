@@ -15,7 +15,8 @@ const Services = lazy(() => import('../../Components/Services/services'))
 const Compare = lazy(() => import('../../Components/Compare/compare'))
 const Process = lazy(() => import('../../Components/Process/process'))
 const Work = lazy(() => import('../../Components/Work/work'))
-const Testimonials = lazy(() => import('../../Components/Testimonials/testimonials'))
+const Tecnologia = lazy(() => import('../../Components/Tecnologia/tecnologia'))
+const Probalo = lazy(() => import('../../Components/Probalo/probalo'))
 const Faq = lazy(() => import('../../Components/Faq/faq'))
 const Contact = lazy(() => import('../../Components/Contact/contact'))
 
@@ -54,20 +55,23 @@ function Home() {
     <div className="pb-home">
       <Hero />
       <Marquee />
-      <Diferido alto={1450} altoMovil={1360}>
+      <Diferido alto={1540} altoMovil={1600}>
         <Services />
       </Diferido>
-      <Diferido alto={1260} altoMovil={1570}>
+      <Diferido alto={1290} altoMovil={1150}>
         <Compare />
       </Diferido>
-      <Diferido alto={830} altoMovil={1190}>
+      <Diferido alto={2810} altoMovil={2520}>
         <Process />
       </Diferido>
       <Diferido alto={3090} altoMovil={3460}>
         <Work />
       </Diferido>
-      <Diferido alto={1040} altoMovil={900}>
-        <Testimonials />
+      <Diferido alto={6100} altoMovil={5650}>
+        <Tecnologia />
+      </Diferido>
+      <Diferido alto={990} altoMovil={1165}>
+        <Probalo />
       </Diferido>
       <Diferido alto={920} altoMovil={910}>
         <Faq />

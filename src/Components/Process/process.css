@@ -1,81 +1,387 @@
-.pb-process {
+/* Quieto y completo por defecto. El @media del final tiene que ser igual a
+   FIJA en hooks/useEscena.js. */
+
+.pb-proc__grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.pb-proc__titulo {
+  font-size: clamp(2rem, 4.6vw, 4rem);
+}
+
+.pb-proc__etapas {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.pb-proc__etapas li {
   display: grid;
-  gap: clamp(2.5rem, 4vw, 3rem);
-  counter-reset: stage;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: center;
+  padding-block: 0.6rem;
 }
 
-@media (min-width: 768px) {
-  .pb-process {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.pb-proc__num {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--pb-rule-strong);
+  letter-spacing: 0;
+  transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
 }
 
-@media (min-width: 1100px) {
-  .pb-process {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(1.5rem, 2.5vw, 2.25rem);
-  }
+.pb-proc__etapas h3 {
+  transition: color 240ms ease;
 }
 
-.pb-process__item {
+.pb-proc__texto {
+  grid-column: 2;
+  display: grid;
+}
+
+.pb-proc__texto p {
+  margin: 0;
+  padding-top: 0.5rem;
+  max-width: 34ch;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.45;
+  color: var(--pb-fg-muted);
+}
+
+/* ---------- El cuadro que se va construyendo ---------- */
+
+.pb-obra {
+  --p: #edebe7;
+  --t: #3a352f;
+  container-type: inline-size;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: var(--p);
+  color: var(--t);
+  border: 1px solid var(--pb-rule);
+  line-height: 1.2;
+}
+
+.pb-obra p {
+  margin: 0;
+}
+
+.pb-obra__barra {
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
+  height: 8cqw;
+  padding: 0 2.5cqw;
+  background: #dcd8d0;
+}
+
+.pb-obra__barra i {
+  width: 1.9cqw;
+  height: 1.9cqw;
+  border-radius: 50%;
+  background: #b3ada2;
+}
+
+.pb-obra__barra span {
+  margin-left: 1.5cqw;
+  padding: 1cqw 3cqw;
+  border-radius: 99px;
+  font-size: max(2.6cqw, 10px);
+  background: var(--p);
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.pb-obra__cuerpo {
   position: relative;
-  padding-top: 2.5rem;
+  height: calc(75cqw - 8cqw - 2px);
+  overflow: hidden;
 }
 
-/* La línea que atraviesa las cuatro etapas */
-.pb-process__item::before {
+.pb-obra__charla {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 3cqw;
+  padding: 0 7cqw;
+}
+
+.pb-obra__charla p {
+  max-width: 68%;
+  width: max-content;
+  padding: 3cqw 4cqw;
+  font-size: max(3.6cqw, 13px);
+  border-radius: 3.5cqw 3.5cqw 3.5cqw 0;
+  background: #dcd8d0;
+  opacity: 0;
+  transform: translateY(-14cqw) scale(0.9);
+  transition: opacity 240ms ease, transform 420ms var(--pb-ease-out);
+}
+
+.pb-obra__charla p:nth-child(2) {
+  justify-self: end;
+  border-radius: 3.5cqw 3.5cqw 0 3.5cqw;
+  background: var(--t);
+  color: var(--p);
+}
+
+.pb-obra[data-etapa='0'] .pb-obra__charla p {
+  opacity: 1;
+  transform: none;
+}
+
+.pb-obra__sitio {
+  position: absolute;
+  inset: 5cqw;
+  display: grid;
+  grid-template: 8cqw 1fr 9cqw 8cqw / 1.15fr 1fr;
+  grid-template-areas: 'menu menu' 'titulo foto' 'boton foto' 'dato dato';
+  gap: 2.5cqw;
+}
+
+/* Boceto: solo el contorno */
+.pb-obra__pieza {
+  position: relative;
+  display: grid;
+  align-items: center;
+  outline: 0.5cqw dashed #8a8377;
+  outline-offset: -0.5cqw;
+  transition: opacity 320ms ease, transform 560ms var(--pb-ease-out), outline-color 400ms ease;
+}
+
+/* El color entra como una capa que se despliega */
+.pb-obra__pieza::before {
   content: '';
   position: absolute;
-  top: 6.5px;
-  left: 0;
-  right: calc(-1 * clamp(1.5rem, 2.5vw, 2.25rem));
-  height: 1px;
-  background: var(--pb-rule);
+  inset: 0;
+  background: var(--c, transparent);
+  transform-origin: 0 50%;
+  transition: transform 560ms var(--pb-ease-out);
 }
 
-.pb-process__item:last-child::before {
-  right: 0;
+.pb-obra__pieza > * {
+  position: relative;
+  transition: opacity 360ms ease;
 }
 
-@media (max-width: 1099px) {
-  .pb-process__item::before {
-    right: 0;
+.pb-obra__pieza span {
+  padding: 0 2.5cqw;
+  font-size: max(3cqw, 11px);
+  font-weight: 700;
+}
+
+.pb-obra__pieza--menu {
+  --c: var(--t);
+  grid-area: menu;
+  color: var(--p);
+}
+
+.pb-obra__pieza--titulo {
+  grid-area: titulo;
+}
+
+.pb-obra__pieza--titulo span {
+  padding: 0;
+  font-size: 8.4cqw;
+}
+
+.pb-obra__pieza--boton {
+  --c: #c9201a;
+  grid-area: boton;
+  color: #fff;
+}
+
+.pb-obra__pieza--foto {
+  --c: #ff3131;
+  grid-area: foto;
+}
+
+.pb-obra__pieza--foto svg {
+  width: 84%;
+  margin: auto;
+  fill: var(--p);
+  stroke: var(--t);
+  stroke-width: 3;
+}
+
+.pb-obra__pieza--dato {
+  --c: #dcd8d0;
+  grid-area: dato;
+}
+
+.pb-obra__pieza:nth-child(2),
+.pb-obra__pieza:nth-child(2)::before {
+  transition-delay: 90ms;
+}
+
+.pb-obra__pieza:nth-child(3),
+.pb-obra__pieza:nth-child(3)::before {
+  transition-delay: 180ms;
+}
+
+.pb-obra__pieza:nth-child(4),
+.pb-obra__pieza:nth-child(4)::before {
+  transition-delay: 270ms;
+}
+
+.pb-obra__pieza:nth-child(5),
+.pb-obra__pieza:nth-child(5)::before {
+  transition-delay: 360ms;
+}
+
+.pb-obra[data-etapa='0'] .pb-obra__pieza {
+  opacity: 0;
+  transform: translateY(8cqw);
+}
+
+.pb-obra:is([data-etapa='0'], [data-etapa='1']) .pb-obra__pieza::before {
+  transform: scaleX(0);
+}
+
+.pb-obra:is([data-etapa='0'], [data-etapa='1']) .pb-obra__pieza > * {
+  opacity: 0;
+}
+
+.pb-obra:is([data-etapa='2'], [data-etapa='3']) .pb-obra__pieza {
+  outline-color: transparent;
+}
+
+.pb-obra__sello {
+  position: absolute;
+  right: 4cqw;
+  bottom: 4cqw;
+  padding: 2.6cqw 4cqw;
+  font-size: 9cqw;
+  color: #fff;
+  background: #c9201a;
+  border: 0.8cqw solid var(--p);
+  transform: scale(1.7) rotate(6deg);
+  opacity: 0;
+  transition: opacity 160ms ease, transform 460ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.pb-obra[data-etapa='3'] .pb-obra__sello {
+  opacity: 1;
+  transform: rotate(-6deg);
+}
+
+.pb-obra[data-etapa='3'] .pb-obra__barra span {
+  opacity: 1;
+}
+
+@media (min-width: 992px) {
+  .pb-proc__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  .pb-proc__head {
+    align-self: end;
+  }
+  .pb-proc__etapas {
+    align-self: start;
+  }
+  .pb-obra {
+    grid-area: 1 / 2 / 3 / 3;
   }
 }
 
-.pb-process__node {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--pb-bg);
-  border: 1px solid var(--pb-rule-strong);
+/* ---------- Con la pantalla fija ---------- */
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+  .pb-proc {
+    --pb-nav: 67px;
+    height: 330vh;
+  }
+
+  .pb-proc__cuadro {
+    position: sticky;
+    top: var(--pb-nav);
+    height: calc(100vh - var(--pb-nav));
+    height: calc(100svh - var(--pb-nav));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    overflow: hidden;
+  }
+
+  .pb-proc__grid {
+    width: 100%;
+  }
+
+  .pb-proc__etapas li:not([data-activa]) h3 {
+    color: var(--pb-fg-muted);
+  }
+
+  .pb-proc__etapas [data-activa] .pb-proc__num {
+    background: var(--pb-red);
+    border-color: var(--pb-red);
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .pb-proc__etapas [data-hecha] .pb-proc__num {
+    background: var(--pb-fg);
+    border-color: var(--pb-fg);
+    color: var(--pb-bg);
+  }
+
+  /* Siempre hay una sola abierta, así el alto total no cambia */
+  .pb-proc__texto {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 420ms var(--pb-ease-out), opacity 260ms ease;
+  }
+
+  .pb-proc__texto p {
+    min-height: 0;
+    overflow: hidden;
+    padding-top: 0;
+  }
+
+  .pb-proc__etapas [data-activa] .pb-proc__texto {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
 }
 
-/* Sólo la primera etapa va en rojo: es donde empieza el cliente */
-.pb-process__item:first-child .pb-process__node {
-  background: var(--pb-red);
-  border-color: var(--pb-red);
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (max-width: 991px) {
+  .pb-proc__grid {
+    gap: 1rem;
+  }
+  .pb-proc__titulo {
+    font-size: 1.75rem;
+  }
+  .pb-proc__head .pb-head__label {
+    margin-bottom: 0.6rem;
+  }
+  .pb-obra {
+    order: -1;
+    width: min(100%, 37vh);
+    margin-inline: auto;
+  }
+  .pb-proc__head {
+    order: -2;
+  }
+  .pb-proc__etapas li {
+    padding-block: 0.3rem;
+  }
+  .pb-proc__texto p {
+    min-height: 0;
+    font-size: 1rem;
+  }
 }
 
-.pb-process__step {
-  margin-bottom: 0.9rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.pb-process__title {
-  margin-bottom: 0.85rem;
-}
-
-.pb-process__text {
-  margin: 0;
-  color: var(--pb-fg-muted);
-  max-width: 34ch;
-  line-height: 1.6;
-  text-wrap: pretty;
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 992px) {
+  .pb-proc {
+    --pb-nav: 79px;
+  }
+  .pb-obra {
+    max-width: 94vh;
+  }
 }

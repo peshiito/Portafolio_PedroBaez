@@ -1,0 +1,244 @@
+.pb-prob__head {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.pb-prob__grid {
+  display: grid;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.pb-prob__controles {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.pb-prob__campo {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pb-prob__campo > label,
+.pb-prob__campo legend {
+  display: block;
+  float: none;
+  width: auto;
+  margin-bottom: 0.7rem;
+  color: var(--pb-fg-muted);
+}
+
+.pb-prob__nombre {
+  width: 100%;
+  padding: 0.5rem 0;
+  font: inherit;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700;
+  color: var(--pb-fg);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--pb-rule-strong);
+  border-radius: 0;
+}
+
+.pb-prob__nombre::placeholder {
+  color: var(--pb-fg-muted);
+  opacity: 1;
+}
+
+.pb-prob__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pb-prob__opciones label {
+  position: relative;
+  cursor: pointer;
+}
+
+.pb-prob__pildora {
+  display: block;
+  padding: 0.65rem 1.1rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid var(--pb-rule-strong);
+  border-radius: 999px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.pb-prob__opciones input:checked + .pb-prob__pildora {
+  background: var(--pb-fg);
+  border-color: var(--pb-fg);
+  color: var(--pb-bg);
+}
+
+.pb-prob__color {
+  display: block;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 3px solid var(--pb-bg);
+  box-shadow: 0 0 0 1px var(--pb-rule-strong);
+  transition: box-shadow 160ms ease, transform 160ms var(--pb-ease-out);
+}
+
+.pb-prob__opciones input:checked + .pb-prob__color {
+  box-shadow: 0 0 0 3px var(--pb-fg);
+}
+
+.pb-prob__opciones label:active > span {
+  transform: scale(0.96);
+}
+
+.pb-prob__opciones input:focus-visible + span {
+  outline: 3px solid var(--pb-red);
+  outline-offset: 5px;
+}
+
+/* ---------- El sitio que se va armando ---------- */
+
+.pb-prob__sitio {
+  --f: #f7f5f1;
+  --t: #1f1c19;
+  container-type: inline-size;
+  aspect-ratio: 4 / 3;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--f);
+  color: var(--t);
+  line-height: 1.15;
+  transition: background-color 360ms ease, color 360ms ease;
+}
+
+.pb-prob__sitio[data-fondo='oscuro'] {
+  --f: #1f1c19;
+  --t: #f7f5f1;
+}
+
+.pb-prob__menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+  height: 13cqw;
+  padding: 0 5cqw;
+}
+
+.pb-prob__menu b {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 4.6cqw;
+}
+
+.pb-prob__menu span {
+  flex: none;
+  padding: 1.7cqw 3cqw;
+  font-size: max(2.4cqw, 11px);
+  font-weight: 700;
+  color: #fff;
+  background: var(--c);
+  transition: background-color 360ms ease;
+}
+
+.pb-prob__cuerpo {
+  height: calc(75cqw - 13cqw);
+  display: grid;
+  grid-template: 1fr 13cqw / 1.2fr 1fr;
+}
+
+.pb-prob__cuerpo > strong {
+  align-self: center;
+  padding-left: 5cqw;
+  font-size: 8.8cqw;
+  animation: prob-entra 520ms var(--pb-ease-out) both;
+}
+
+.pb-prob__figura {
+  display: grid;
+  place-items: center;
+  background: var(--c);
+  transition: background-color 360ms ease;
+}
+
+.pb-prob__figura svg {
+  width: 66%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* El dibujo del rubro se traza, igual que el logo al entrar al sitio */
+.pb-prob__figura path {
+  stroke-dasharray: 1;
+  animation: prob-traza 1100ms ease both;
+}
+
+.pb-prob__cuerpo ul {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.pb-prob__cuerpo li {
+  display: grid;
+  place-items: center;
+  font-size: max(2.8cqw, 11px);
+  font-weight: 700;
+  border-top: 2px solid var(--t);
+  animation: prob-entra 520ms var(--pb-ease-out) both;
+}
+
+.pb-prob__cuerpo li + li {
+  border-left: 2px solid var(--t);
+  animation-delay: 70ms;
+}
+
+.pb-prob__cuerpo li:last-child {
+  animation-delay: 140ms;
+}
+
+@keyframes prob-entra {
+  from {
+    opacity: 0;
+    transform: translateY(5cqw);
+  }
+}
+
+@keyframes prob-traza {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pb-prob__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.pb-prob__pie p {
+  margin: 0;
+}
+
+@media (min-width: 992px) {
+  .pb-prob__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+}

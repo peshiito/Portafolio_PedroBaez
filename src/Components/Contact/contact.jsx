@@ -82,7 +82,7 @@ function Contact() {
       />
       <div className="container pb-contact__grid">
         <div className="pb-contact__aside pb-reveal">
-          <p className="pb-mono pb-head__label">(07) Hablemos</p>
+          <p className="pb-mono pb-head__label">(08) Hablemos</p>
           <h2 className="pb-display pb-contact__title">
             Contame qué necesitás y vemos cómo resolverlo.{' '}
             <span className="pb-contact__title-red">Sin compromiso.</span>

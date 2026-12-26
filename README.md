@@ -42,7 +42,7 @@ Los proyectos, testimonios y números son de relleno. Para reemplazarlos:
 | Proyectos y casos de estudio | `src/data/projects.js` |
 | Capturas de los proyectos | `public/proyectos/` |
 | Plantilla vs. a medida | `src/Components/Compare/compare.jsx` |
-| Testimonios | `src/Components/Testimonials/testimonials.jsx` |
+| Probalo (la muestra interactiva) | `src/Components/Probalo/probalo.jsx` |
 | Preguntas | `src/Components/Faq/faq.jsx` |
 | Tu avatar | `src/Components/Avatar/avatar.jsx` (las frases del que acompaña el scroll, en `src/Components/Companero/companero.jsx`) |
 | Fotos y videos de los casos | poné los archivos en `public/proyectos/` y apuntá a ellos desde `src/data/projects.js` |

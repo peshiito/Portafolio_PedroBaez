@@ -4,6 +4,8 @@ import Media from '../../Components/Media/media'
 import Galeria from '../../Components/Galeria/galeria'
 import NotFound from '../NotFound/notfound'
 import { getProject, getNext } from '../../data/projects'
+import { PARA_QUE } from '../../data/tecnologia'
+import { TecLogo } from '../../Components/Logo/tec'
 import { useReveal } from '../../hooks/useReveal'
 import { useMeta } from '../../hooks/useMeta'
 import './project.css'
@@ -89,13 +91,15 @@ function Project() {
 
         <section className="pb-proj__stack pb-reveal">
           <h2 className="pb-mono pb-muted pb-proj__sub">Con qué está hecho</h2>
-          <ul>
+          <dl className="pb-proj__tecs">
             {p.stack.map((t) => (
-              <li className="pb-tag" key={t}>
-                {t}
-              </li>
+              <div key={t}>
+                <TecLogo nombre={t} size={34} />
+                <dt>{t}</dt>
+                <dd>{PARA_QUE[t]}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </section>
 
         <div className="pb-proj__caso">
@@ -147,6 +151,27 @@ function Project() {
           </div>
         </section>
       ))}
+
+      {p.tecnico && (
+        <section className="pb-proj__bloque">
+          <div className="container">
+            <header className="pb-proj__bloque-head pb-reveal">
+              <h2 className="pb-display pb-proj__bloque-title">Para quien programa</h2>
+              <p className="pb-proj__texto">
+                Las decisiones técnicas que sostienen el proyecto y qué problema evita cada una.
+              </p>
+            </header>
+            <dl className="pb-proj__roles pb-reveal">
+              {p.tecnico.map((r) => (
+                <div key={r.k}>
+                  <dt className="pb-display pb-proj__rol-k">{r.k}</dt>
+                  <dd className="pb-proj__rol-v">{r.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
 
       <div className="container">
         {p.video && (
